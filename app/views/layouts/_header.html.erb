@@ -1,10 +1,14 @@
 <header class="header">
   <div class="header-logo">My App</div>
   <nav class="header-nav">
-    <% if user_signed_in? %>
-      <%= link_to "ログアウト", destroy_user_session_path, data: { turbo_method: :delete } %>
-    <% else %>
-      <%= link_to "ログイン", new_user_session_path %>
-    <% end %>
+    <header>
+  <% if user_signed_in? %>
+    <%= link_to "施設を登録する", new_room_path %>
+    <%= button_to "ログアウト", destroy_user_session_path, method: :delete %>
+  <% else %>
+    <%= link_to "ログイン", new_user_session_path %>
+    <%= link_to "新規登録", new_user_registration_path %>
+  <% end %>
+　</header>
   </nav>
 </header>
