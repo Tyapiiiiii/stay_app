@@ -6,27 +6,28 @@
       <%= render "devise/shared/error_messages", resource: resource %>
 
       <div class="field">
-        <%= f.label :name, "名前" %><br />
+        <%= f.label :name, "名前" %>
         <%= f.text_field :name, class: "form-control" %>
       </div>
 
       <div class="field">
-        <%= f.label :email, "メールアドレス" %><br />
+        <%= f.label :email, "メールアドレス" %>
         <%= f.email_field :email, class: "form-control" %>
       </div>
 
       <div class="field">
-        <%= f.label :password, "パスワード" %><br />
+        <%= f.label :password, "パスワード" %>
         <%= f.password_field :password, class: "form-control" %>
       </div>
 
       <div class="field">
-        <%= f.label :password_confirmation, "パスワード確認" %><br />
+        <%= f.label :password_confirmation, "パスワード確認" %>
         <%= f.password_field :password_confirmation, class: "form-control" %>
       </div>
 
-      <div class="actions">
-        <%= f.submit "登録する", class: "btn" %>
+      <%# ボタンを中央寄せにする %>
+      <div class="actions" style="text-align: center; margin-top: 25px;">
+        <%= f.submit "登録する", class: "btn-login" %>
       </div>
     <% end %>
   </div>

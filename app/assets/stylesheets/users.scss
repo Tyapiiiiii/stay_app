@@ -15,15 +15,26 @@
   }
 }
 
-/* 編集画面用のスタイル */
+/* フォーム・編集画面用のスタイル */
 .settings-body {
   margin-top: 20px;
+  
   .field {
     margin-bottom: 20px;
+    
     label {
       display: block;
       margin-bottom: 5px; 
       font-weight: bold;
+      font-size: 0.9em;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
     }
   }
 }
@@ -31,17 +42,36 @@
 /* 表示画面用のスタイル */
 .account-display {
   margin-top: 20px;
+  
   .info-group {
-    margin-bottom: 30px; // 表示画面は項目間を広めに取る
+    margin-bottom: 30px;
+    
     strong {
       display: block;
       color: #777;
+      font-size: 0.85em;
       margin-bottom: 8px;
     }
   }
 }
 
-/* 共通メニュー */
+/* ボタンの共通スタイル（中央寄せ用） */
+.btn-login {
+  padding: 10px 40px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-block;
+
+  &:hover {
+    background-color: #0056b3;
+  }
+}
+
+/* 下部メニューの共通スタイル */
 .settings-menu {
   margin-top: 30px;
   padding-top: 20px;
