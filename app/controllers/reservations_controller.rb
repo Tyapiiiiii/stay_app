@@ -41,6 +41,12 @@ class ReservationsController < ApplicationController
     end
   end
 
+  def destroy
+    @reservation = Reservation.find(params[:id])
+    @reservation.destroy
+    redirect_to reservations_path, notice: "予約をキャンセルしました"
+  end
+
   private
 
   def set_room
