@@ -1,0 +1,35 @@
+<h2><%= @room.name %> の予約</h2>
+
+<%= form_with model: [@room, @reservation], url: confirm_room_reservations_path(@room), data: { turbo: false }, local: true do |f| %>
+  
+  <%# エラーメッセージ表示 %>
+  <% if @reservation.errors.any? %>
+    <div class="alert-danger">
+      <ul>
+        <% @reservation.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :checkin_date, "チェックイン日" %>
+    <%= f.date_field :checkin_date, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :checkout_date, "チェックアウト日" %>
+    <%= f.date_field :checkout_date, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :number_of_people, "人数" %>
+    <%= f.number_field :number_of_people, class: "form-control" %>
+  </div>
+
+  <div class="reservation-actions">
+    <%= f.submit "確認画面へ進む", class: "btn btn-primary" %>
+    <%= link_to "施設詳細に戻る", room_path(@room), class: "btn btn-secondary" %>
+  </div>
+<% end %>

@@ -1,0 +1,17 @@
+// app/assets/stylesheets/application.scss
+
+// 1. 変数を最初に読み込む
+@import "components/variables";
+
+// 2. その後に各コンポーネントを読み込む
+@import "components/base";
+@import "components/buttons";
+@import "components/forms";
+@import "components/alerts";
+@import "components/header";
+@import "components/layout";
+@import "components/cards";
+
+@import "users";
+@import "rooms";
+@import "reservations";

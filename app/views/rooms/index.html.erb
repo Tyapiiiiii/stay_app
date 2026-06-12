@@ -1,0 +1,24 @@
+<h2>すべての施設一覧</h2>
+<div class="search-banner">
+  <p>自分にぴったりの施設を探してみませんか？</p>
+  <%= link_to "🔍 条件を指定して検索する", search_rooms_path, class: "btn-search" %>
+</div>
+
+<div class="cards-container">
+  <% @rooms.each do |room| %>
+    <div class="room-card">
+      <%# 画像 %>
+      <% if room.image.attached? %>
+        <%= image_tag room.image, class: "card-img" %>
+      <% end %>
+
+      <div class="card-body">
+        <h3><%= link_to room.name, room_path(room) %></h3>
+        
+        <p>紹介文: <%= room.introduction %></p>
+        <p>宿泊料金: <%= number_to_currency(room.price, unit: "円", format: "%n%u", precision: 0) %></p>
+        <p>作成日: <%= room.created_at.strftime("%Y/%m/%d") %></p>
+      </div>
+    </div> 
+  <% end %>
+</div>

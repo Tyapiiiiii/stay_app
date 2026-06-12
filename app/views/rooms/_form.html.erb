@@ -1,0 +1,31 @@
+<%= form_for(room) do |f| %>
+  <div class="field">
+    <%= f.label :name, "施設名" %>
+    <%= f.text_field :name, class: "form-control" %>
+  </div>
+
+  <div class="field">
+   <%= f.label :introduction, "紹介文" %>
+   <%= f.text_area :introduction, class: "form-control", rows: 5 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :price, "料金（1泊）" %>
+    <%= f.number_field :price, class: "form-control" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :address, "住所" %>
+    <%= f.text_field :address, class: "form-control" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :image, "施設画像" %>
+    <%= f.file_field :image, class: "form-control" %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "登録する", class: "btn btn-primary" %>
+    <%= link_to "戻る", rooms_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>
