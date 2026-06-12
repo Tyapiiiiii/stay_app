@@ -1,25 +1,25 @@
-<h2>アカウント設定</h2>
+<div class="settings-container">
+  <h2>アカウント設定</h2>
 
-<div class="account-display">
-  <div class="info-group">
-    <p><strong>メールアドレス</strong></p>
-    <p><%= current_user.email %></p>
+  <div class="account-display">
+    <div class="info-group">
+      <p><strong>メールアドレス</strong></p>
+      <p><%= current_user.email %></p>
+    </div>
+
+    <div class="info-group">
+      <p><strong>パスワード</strong></p>
+      <p>********</p>
+    </div>
   </div>
 
-  <div class="info-group">
-    <p><strong>パスワード</strong></p>
-    <p>********</p>
+  <%# 編集ページへの導線 %>
+  <div class="action-buttons">
+    <%= link_to "アカウント編集", edit_user_registration_path, class: "edit-button" %>
   </div>
-</div>
 
-<%# 編集ページへの導線をここに配置 %>
-<div class="action-buttons">
-  <%= link_to "メール・パスワードを編集する", edit_user_registration_path, class: "edit-button" %>
-</div>
-
-<hr>
-
-<%# ページ下部の共通メニュー（※現在地である「アカウント設定」は除外） %>
-<div class="settings-menu">
-  <%= link_to "プロフィール設定", edit_profile_path, class: "menu-item" %>
+  <%# 共通メニュー（hrを削除し、少し余白を調整） %>
+  <div class="settings-menu">
+    <%= link_to "プロフィール編集", edit_profile_path, class: "menu-item" %>
+  </div>
 </div>
