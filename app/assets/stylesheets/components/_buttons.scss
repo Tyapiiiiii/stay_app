@@ -13,4 +13,10 @@
     color: $btn-text;
     &:hover { background-color: darken($btn-blue, 10%); }
   }
+
+  &-secondary {
+    background-color: #6c757d; // グレー
+    color: white;
+    &:hover { background-color: darken(#6c757d, 10%); }
+  }
 }
