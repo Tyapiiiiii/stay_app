@@ -1,18 +1,22 @@
 <h2>予約のキャンセル</h2>
 <p>以下の予約を削除してもよろしいですか？</p>
 
-<div class="reservation-detail">
-  <h3><%= @reservation.room.name %></h3>
+<div class="reservation-card">
+  <div class="confirm-item"><strong>施設名:</strong> <%= @reservation.room.name %></div>
   
   <% if @reservation.room.image.attached? %>
-    <%= image_tag @reservation.room.image, size: "150x100" %>
+    <div class="confirm-item">
+      <%= image_tag @reservation.room.image, class: "room-image-preview" %>
+    </div>
   <% end %>
 
-  <p>合計金額: <%= number_to_currency(@reservation.total_price, unit: "円", format: "%n%u", precision: 0) %></p>
-  <p>チェックイン日: <%= @reservation.checkin_date.strftime("%Y/%m/%d") %></p>
-  <p>チェックアウト日: <%= @reservation.checkout_date.strftime("%Y/%m/%d") %></p>
-  <p>宿泊人数: <%= @reservation.number_of_people %>人</p>
+  <div class="confirm-item"><strong>合計金額:</strong> <%= number_to_currency(@reservation.total_price, unit: "円", format: "%n%u", precision: 0) %></div>
+  <div class="confirm-item"><strong>チェックイン日:</strong> <%= @reservation.checkin_date.strftime("%Y/%m/%d") %></div>
+  <div class="confirm-item"><strong>チェックアウト日:</strong> <%= @reservation.checkout_date.strftime("%Y/%m/%d") %></div>
+  <div class="confirm-item"><strong>宿泊人数:</strong> <%= @reservation.number_of_people %>人</div>
 </div>
 
-<%= button_to "予約を削除する", reservation_path(@reservation), method: :delete, data: { confirm: "本当に削除しますか？" } %>
-<%= link_to "戻る", reservations_path %>
+<div class="reservation-actions">
+  <%= button_to "予約を削除する", reservation_path(@reservation), method: :delete, data: { confirm: "本当に削除しますか？" }, class: "btn btn-danger" %>
+  <%= link_to "戻る", reservations_path, class: "btn btn-secondary" %>
+</div>

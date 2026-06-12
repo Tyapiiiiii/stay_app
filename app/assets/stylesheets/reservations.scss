@@ -1,5 +1,6 @@
 /* app/assets/stylesheets/reservations.scss */
 
+// 1. 予約確認・キャンセル共通カード
 .reservation-card {
   background: #fff;
   padding: 30px;
@@ -7,25 +8,73 @@
   box-shadow: 0 2px 10px rgba(0,0,0,0.1);
   margin: 20px 0;
   max-width: 600px;
-  
-  // 追加：カード内の要素を確実に縦積みさせる
   display: flex;
   flex-direction: column;
 
   .confirm-item {
+    display: block;
     padding: 12px 0;
     border-bottom: 1px solid #eee;
     font-size: 16px;
+
+    // 画像プレビューのスタイル
+    .room-image-preview {
+      width: 150px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-top: 5px;
+    }
     
+    // 最後の要素や合計金額の強調
     &:last-child {
       border-bottom: none;
+    }
+    
+    // 合計金額だけ強調したい場合（confirm画面用）
+    &:nth-last-child(2).total-price {
       font-size: 18px;
       color: #ff6b6b;
       font-weight: bold;
-      margin-top: 10px;
-      padding-bottom: 0;
     }
   }
 }
 
-// ...（以降の reservation-actions や form-group は今のままでOKです）
+// 2. ボタンエリア（new, confirm, destroy画面共通）
+.reservation-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  align-items: center;
+  max-width: 600px;
+
+  .btn {
+    padding: 10px 20px;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 4px;
+    flex: 1; // ボタンの幅を均等に
+  }
+  
+  // 削除ボタン専用の赤色スタイル
+  .btn-danger {
+    background-color: #ff6b6b;
+    color: #fff;
+    border: none;
+    &:hover { background-color: #fa5252; }
+  }
+}
+
+// 3. フォームグループ（new画面用）
+.form-group {
+  margin-bottom: 15px;
+  
+  .form-control {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box;
+  }
+}
