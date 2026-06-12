@@ -1,34 +1,21 @@
-<h2>設定</h2>
+<div class="settings-container">
+  <h2>アカウント設定</h2>
 
-<div class="settings-menu">
-  <%= link_to "プロフィール設定", edit_profile_path, class: "menu-item" %>
-  <%= link_to "アカウント設定", edit_user_registration_path, class: "menu-item" %>
-</div>
+  <div class="account-display">
+    <div class="info-group">
+      <p><strong>メールアドレス</strong></p>
+      <p><%= current_user.email %></p>
+    </div>
 
-<hr>
-
-<div class="profile-display">
-  <h3>プロフィール確認</h3>
-
-  <div class="field">
-    <p><strong>アイコン:</strong></p>
-    <%# アイコン画像がある場合のみ表示 %>
-    <% if current_user.avatar.attached? %>
-      <%= image_tag current_user.avatar, size: "100x100" %>
-    <% else %>
-      <p>未設定</p>
-    <% end %>
+    <div class="info-group">
+      <p><strong>パスワード</strong></p>
+      <p>********</p>
+    </div>
   </div>
 
-  <div class="field">
-    <p><strong>名前:</strong></p>
-    <p><%= current_user.name %></p>
+  <%# リンクをここにまとめました %>
+  <div class="settings-menu">
+    <%= link_to "アカウント編集", edit_user_registration_path, class: "menu-item" %>
+    <%= link_to "プロフィール編集", edit_profile_path, class: "menu-item" %>
   </div>
-
-  <div class="field">
-    <p><strong>自己紹介:</strong></p>
-    <p><%= current_user.introduction.presence || "未設定" %></p>
-  </div>
-
-  <%= link_to "プロフィールを編集する", edit_profile_path, class: "btn" %>
 </div>
