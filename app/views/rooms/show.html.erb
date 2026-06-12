@@ -11,8 +11,7 @@
 <p><strong>住所:</strong> <%= @room.address %></p>
 <p><strong>作成日:</strong> <%= @room.created_at.strftime("%Y/%m/%d") %></p>
 
-<%# 予約ボタンの追加（ログイン中で、自分の施設ではない場合に表示） %>
-<% if user_signed_in? && @room.user != current_user %>
+<% if user_signed_in? %>
   <div style="margin-top: 20px;">
     <%= link_to "この施設を予約する", new_room_reservation_path(@room) %>
   </div>
