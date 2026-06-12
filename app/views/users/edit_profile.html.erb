@@ -1,5 +1,5 @@
 <div class="settings-container">
-  <h2>プロフィール設定</h2>
+  <h2>プロフィール編集</h2>
 
   <div class="settings-body">
   <%= form_with model: @user, url: update_profile_path, method: :patch, local: true do |f| %>
@@ -20,7 +20,7 @@
     </div>
 
     <div class="actions">
-      <%= f.submit "更新する" %>
+      <%= f.submit "更新する", class: "btn btn-primary" %>
     </div>
   <% end %>
   </div>
