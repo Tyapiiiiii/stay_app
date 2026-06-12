@@ -2,8 +2,12 @@
 
 <div class="reservation-card">
   <div class="confirm-item">施設名: <%= @room.name %></div>
-  <div class="confirm-item">チェックイン日: <%= @reservation.checkin_date %></div>
-  <div class="confirm-item">チェックアウト日: <%= @reservation.checkout_date %></div>
+  <div class="confirm-item">チェックイン日: <%= @reservation.checkin_date.strftime("%Y/%m/%d") %></div>
+  <div class="confirm-item">チェックアウト日: <%= @reservation.checkout_date.strftime("%Y/%m/%d") %></div>
+  
+  <% stay_days = (@reservation.checkout_date - @reservation.checkin_date).to_i %>
+  <div class="confirm-item">宿泊日数: <%= stay_days %>日</div>
+  
   <div class="confirm-item">人数: <%= @reservation.number_of_people %>人</div>
   <div class="confirm-item">合計金額: <%= number_to_currency(@reservation.total_price, unit: "円", format: "%n%u", precision: 0) %></div>
 </div>
