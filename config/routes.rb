@@ -1,11 +1,11 @@
 Rails.application.routes.draw do
   get "home/index"
-  root to: 'home#index' # 後で作成するコントローラー名に変更してください
+  root to: 'home#index'
   devise_for :users
-  resources :rooms
 
   resources :rooms do
-  collection do
-    get 'search' 
+    collection do
+      get 'search'
+    end
   end
 end
