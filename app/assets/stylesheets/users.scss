@@ -18,7 +18,16 @@
 .settings-body {
   padding: 10px 0;
   
-  .field { margin-bottom: 25px; }
+  .field {
+    margin-bottom: 15px; 
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 2px; 
+      font-size: 0.9em;
+    }
+  }
 }
 
 // 情報表示エリア専用の余白（項目間隔を整理）
