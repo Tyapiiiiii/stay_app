@@ -2,30 +2,47 @@
 
 <% if @reservations.any? %>
   <% @reservations.each do |reservation| %>
-    <div style="border-bottom: 1px solid #ccc; margin-bottom: 20px; padding-bottom: 10px;">
-      
-      <%# 施設画像 %>
-      <% if reservation.room.image.attached? %>
-        <%= image_tag reservation.room.image, size: "150x100" %>
-      <% end %>
+    <%# 施設が存在する場合のみ表示（念のための安全策） %>
+    <% if reservation.room.present? %>
+      <div class="reservation-card">
+        
+        <%# 左側：画像 %>
+        <div class="card-image">
+          <% if reservation.room.image.attached? %>
+            <%= image_tag reservation.room.image %>
+          <% end %>
+        </div>
 
-      <h3><%= link_to reservation.room.name, room_path(reservation.room) %></h3>
-      
-      <p>紹介文: <%= reservation.room.introduction %></p>
-      
-      <%# 3桁区切りで表示 %>
-      <p>合計金額: <%= number_to_currency(reservation.total_price, unit: "円", format: "%n%u", precision: 0) %></p>
-      
-      <p>チェックイン日: <%= reservation.checkin_date.strftime("%Y/%m/%d") %></p>
-      <p>チェックアウト日: <%= reservation.checkout_date.strftime("%Y/%m/%d") %></p>
-      <p>予約確定日時: <%= reservation.created_at.strftime("%Y/%m/%d %H:%M") %></p>
-      
-      <%= link_to "予約を編集", edit_reservation_path(reservation), class: "btn btn-primary" %>
-      <%= link_to "予約をキャンセル", confirm_destroy_reservation_path(reservation), class: "btn btn-primary" %>
-    </div>
+        <%# 右側：詳細 %>
+        <div class="card-content">
+          <h3><%= link_to reservation.room.name, room_path(reservation.room) %></h3>
+          
+          <div class="info-row">
+            <p>紹介文: <%= reservation.room.introduction %></p>
+          </div>
+
+          <div class="info-row">
+            <p><strong>合計金額:</strong> <%= number_to_currency(reservation.total_price, unit: "円", format: "%n%u", precision: 0) %></p>
+            <p><strong>チェックイン:</strong> <%= reservation.checkin_date&.strftime("%Y/%m/%d") %></p>
+            <p><strong>チェックアウト:</strong> <%= reservation.checkout_date&.strftime("%Y/%m/%d") %></p>
+          </div>
+
+          <div class="info-row">
+            <p><strong>予約確定日時:</strong> <%= reservation.created_at.strftime("%Y/%m/%d %H:%M") %></p>
+          </div>
+          
+          <div class="actions">
+            <%= link_to "予約を編集", edit_reservation_path(reservation), class: "btn btn-primary" %>
+            <%= link_to "予約をキャンセル", confirm_destroy_reservation_path(reservation), class: "btn btn-secondary" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
   <% end %>
 <% else %>
   <p>予約中の施設はありません。</p>
 <% end %>
 
-<%= link_to "施設一覧に戻る", rooms_path, class: "btn btn-primary" %>
+<div style="margin-top: 20px;">
+  <%= link_to "施設一覧に戻る", rooms_path, class: "btn btn-primary" %>
+</div>
