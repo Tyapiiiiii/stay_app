@@ -2,7 +2,11 @@ class RoomsController < ApplicationController
   before_action :authenticate_user!, only: [:new, :create]
 
   def index
+    if user_signed_in?
     @rooms = current_user.rooms
+   else
+    @rooms = Room.all # ゲストの場合は全件表示、あるいはエラーにならないようにする
+   end
   end
 
   def search
