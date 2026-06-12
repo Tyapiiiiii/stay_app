@@ -10,14 +10,16 @@
     <p><strong>パスワード</strong></p>
     <p>********</p>
   </div>
+</div>
 
-  <%# 編集ボタンの代わりに、シンプルなリンクを配置 %>
-  <%= link_to "メールアドレス・パスワードを変更する", edit_user_registration_path, class: "edit-link" %>
+<%# 編集ページへの導線をここに配置 %>
+<div class="action-buttons">
+  <%= link_to "メール・パスワードを編集する", edit_user_registration_path, class: "edit-button" %>
 </div>
 
 <hr>
 
+<%# ページ下部の共通メニュー（※現在地である「アカウント設定」は除外） %>
 <div class="settings-menu">
   <%= link_to "プロフィール設定", edit_profile_path, class: "menu-item" %>
-  <%= link_to "アカウント設定", account_settings_path, class: "menu-item" %>
 </div>
