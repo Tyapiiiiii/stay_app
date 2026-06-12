@@ -14,7 +14,7 @@ class UsersController < ApplicationController
   def update_profile
     @user = current_user
     if @user.update(user_params)
-      redirect_to users_show_path, notice: "プロフィールを更新しました" # 更新後に表示画面へ戻す
+      redirect_to user_path(current_user), notice: "プロフィールを更新しました"
     else
       render :edit_profile
     end
