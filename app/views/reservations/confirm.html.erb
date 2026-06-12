@@ -1,21 +1,20 @@
 <h2>予約内容の確認</h2>
 
 <div class="reservation-card">
-  <p>施設名: <%= @room.name %></p>
-  <p>チェックイン日: <%= @reservation.checkin_date %></p>
-  <p>チェックアウト日: <%= @reservation.checkout_date %></p>
-  <p>人数: <%= @reservation.number_of_people %>人</p>
-  <p>合計金額: <%= number_to_currency(@reservation.total_price, unit: "円", format: "%n%u", precision: 0) %></p>
+  <div class="confirm-item"><strong>施設名:</strong> <%= @room.name %></div>
+  <div class="confirm-item"><strong>チェックイン日:</strong> <%= @reservation.checkin_date %></div>
+  <div class="confirm-item"><strong>チェックアウト日:</strong> <%= @reservation.checkout_date %></div>
+  <div class="confirm-item"><strong>人数:</strong> <%= @reservation.number_of_people %>人</div>
+  <div class="confirm-item"><strong>合計金額:</strong> <%= number_to_currency(@reservation.total_price, unit: "円", format: "%n%u", precision: 0) %></div>
 </div>
 
 <%= form_with model: [@room, @reservation], url: room_reservations_path(@room), data: { turbo: false }, local: true do |f| %>
-  <%# データを引き継ぐための隠しフィールド %>
   <%= f.hidden_field :checkin_date %>
   <%= f.hidden_field :checkout_date %>
   <%= f.hidden_field :number_of_people %>
 
-  <div class="actions">
+  <div class="reservation-actions">
     <%= f.submit "予約を確定する", class: "btn btn-primary" %>
-    <%= link_to "修正する", new_room_reservation_path(@room), class: "btn btn-primary" %>
+    <%= link_to "修正する", new_room_reservation_path(@room), class: "btn btn-secondary" %>
   </div>
 <% end %>

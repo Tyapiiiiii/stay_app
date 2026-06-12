@@ -1,26 +1,55 @@
+/* app/assets/stylesheets/reservations.scss */
+
+// 1. 予約確認カード（confirm画面用）
+.reservation-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  margin: 20px 0;
+  max-width: 600px;
+
+  .confirm-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 16px;
+    
+    &:last-child {
+      border-bottom: none;
+      font-size: 18px;
+      color: #ff6b6b;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  }
+}
+
+// 2. ボタン横並びエリア（new画面・confirm画面共通）
 .reservation-actions {
   display: flex;
-  gap: 15px;      // ボタン間の隙間
+  gap: 15px;
   margin-top: 20px;
   align-items: center;
 
-  // ボタンの見た目を整える
   .btn {
     padding: 10px 20px;
-    text-decoration: none; // aタグ用
+    text-decoration: none;
     display: inline-block;
     text-align: center;
     cursor: pointer;
     border-radius: 4px;
+    flex: 1; // ボタンの幅を揃える
   }
 }
 
-// フォーム全体の余白調整（もしあれば）
+// 3. フォームグループ（new画面用）
 .form-group {
   margin-bottom: 15px;
+  
   .form-control {
     width: 100%;
-    padding: 8px;
+    padding: 10px;
     margin-top: 5px;
+    box-sizing: border-box; // 幅が突き抜けないようにする
   }
 }
