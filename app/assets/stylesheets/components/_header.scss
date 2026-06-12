@@ -1,3 +1,5 @@
+/* app/assets/stylesheets/header.scss */
+
 .header {
   display: flex;
   justify-content: space-between;
@@ -23,6 +25,21 @@
       font-weight: bold;
       padding: 10px 0;
 
+      
+      .user-name {
+        display: flex;
+        align-items: center;
+        gap: 8px; // アイコンと名前の隙間
+
+        .header-user-icon {
+          width: 32px;
+          height: 32px;
+          border-radius: 50%; // 丸形
+          object-fit: cover;
+          border: 1px solid #ddd;
+        }
+      }
+
       .dropdown-menu {
         display: none; // 初期状態は非表示
         position: absolute;
@@ -32,12 +49,11 @@
         list-style: none;
         padding: 5px 0;
         border: 1px solid #ddd;
-        min-width: 160px;
+        min-width: 180px; // 少し広げました
         z-index: 1000;
         box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         border-radius: 4px;
 
-        // JSでこのクラスが付与されたら表示する
         &.is-open {
           display: block;
         }
@@ -52,11 +68,10 @@
             text-decoration: none;
           }
 
-          // ログアウトボタン用のリセットスタイル
           .logout-button {
             background: none;
             border: none;
-            padding: 0;
+            padding: 8px 16px;
             width: 100%;
             text-align: left;
             font-size: inherit;
@@ -65,13 +80,11 @@
             cursor: pointer;
           }
 
-          // マウスホバー時の背景色
           &:hover {
             background-color: #f8f9fa;
           }
         }
       }
-      
     }
   }
 }

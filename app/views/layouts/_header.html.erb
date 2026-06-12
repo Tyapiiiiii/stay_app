@@ -6,7 +6,13 @@
   <div class="user-nav">
     <% if user_signed_in? %>
       <div class="dropdown" data-controller="dropdown">
+        
         <span class="user-name" data-action="click->dropdown#toggle">
+          <% if current_user.image.attached? %>
+            <%= image_tag current_user.image, class: "header-user-icon" %>
+          <% else %>
+            <%= image_tag 'default_user.png', class: "header-user-icon" %>
+          <% end %>
           <%= current_user.name %> ▼
         </span>
         
