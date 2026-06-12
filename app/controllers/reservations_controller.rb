@@ -1,6 +1,6 @@
 class ReservationsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_room
+  before_action :set_room, only: [:new, :create, :confirm]
 
   def index
     # ログイン中のユーザーの予約のみを取得する
