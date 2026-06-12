@@ -46,3 +46,8 @@
     .back-link { margin-top: 20px; }
   }
 }
+
+/* app/assets/stylesheets/rooms.scss */
+.room-detail-container {
+  border: 5px solid red !important; /* 赤い枠線が出るか確認 */
+}
