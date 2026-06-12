@@ -3,17 +3,15 @@
 
   <div class="account-display">
     <div class="info-group">
-      <p><strong>メールアドレス</strong></p>
-      <p><%= current_user.email %></p>
+      <strong>メールアドレス</strong>
+      <p><%= @user.email %></p>
     </div>
-
     <div class="info-group">
-      <p><strong>パスワード</strong></p>
+      <strong>パスワード</strong>
       <p>********</p>
     </div>
   </div>
 
-  <%# リンクをここにまとめました %>
   <div class="settings-menu">
     <%= link_to "アカウント編集", edit_user_registration_path, class: "menu-item" %>
     <%= link_to "プロフィール編集", edit_profile_path, class: "menu-item" %>

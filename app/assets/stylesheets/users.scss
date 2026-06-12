@@ -1,4 +1,4 @@
-// 画面全体を中央に寄せて、カードのように見せる
+// 1. 全体枠
 .settings-container {
   max-width: 600px;
   margin: 40px auto;
@@ -9,88 +9,42 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-h2 {
-  text-align: center;
-  margin-bottom: 30px;
-  color: #333;
-}
-
-// アカウント情報の表示エリア
+// 2. 表示用エリア
 .account-display {
   background-color: #f8f9fa;
   padding: 20px;
   border-radius: 8px;
   margin-bottom: 25px;
-
   .info-group {
     margin-bottom: 15px;
-    
-    strong {
-      display: block;
-      color: #666;
-      font-size: 0.85em;
-      margin-bottom: 5px;
-    }
+    strong { display: block; color: #666; font-size: 0.85em; }
   }
 }
 
-// 共通メニュー（横並び）
+// 3. フォーム共通
+.field {
+  margin-bottom: 20px;
+  label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.9em; }
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+// 4. メニュー
 .settings-menu {
   display: flex;
   justify-content: center;
-  gap: 30px; // リンク間の間隔を少し広めに
+  gap: 30px;
   margin-top: 20px;
-
   .menu-item {
     color: #555;
     text-decoration: none;
     border-bottom: 1px solid #555;
-    font-size: 0.9em;
-    padding: 4px 0; // クリックしやすくするための余白
-
-    &:hover {
-      color: #000;
-      border-bottom: 1px solid #000;
-    }
-  }
-}
-
-// フォームの入力欄を見やすくする追加スタイル
-.field {
-  margin-bottom: 20px;
-
-  label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 5px;
-    font-size: 0.9em;
-  }
-
-  input[type="email"],
-  input[type="password"] {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    box-sizing: border-box; // パディングを含めて幅を計算
-  }
-}
-
-.actions {
-  text-align: center;
-  margin-top: 30px;
-
-  input[type="submit"] {
-    padding: 10px 30px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    font-weight: bold;
-    cursor: pointer;
-
-    &:hover {
-      background-color: #0056b3;
-    }
+    &:hover { color: #000; border-bottom: 1px solid #000; }
   }
 }
