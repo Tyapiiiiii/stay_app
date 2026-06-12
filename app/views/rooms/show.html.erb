@@ -16,22 +16,23 @@
         <p><strong>住所：</strong> <%= @room.address %></p>
         <p><strong>作成日：</strong> <%= @room.created_at.strftime("%Y/%m/%d") %></p>
       </div>
+
+      <div class="booking-actions">
+        <% if user_signed_in? %>
+          <%= link_to "この施設を予約する", new_room_reservation_path(@room), class: "btn btn-primary" %>
+        <% end %>
+      </div>
     </div>
   </div>
 
-  <div class="actions-footer">
-    <% if user_signed_in? %>
-      <%= link_to "この施設を予約する", new_room_reservation_path(@room), class: "btn btn-primary" %>
-    <% end %>
-
+  <div class="other-actions">
     <% if @room.user == current_user %>
       <%= link_to "編集する", edit_room_path(@room), class: "btn btn-secondary" %>
       <%= link_to "削除する", room_path(@room), 
           data: { turbo_method: :delete, turbo_confirm: "施設を削除しますか？" }, class: "btn btn-secondary" %>
     <% end %>
-  </div>
-
-  <div class="back-link">
-    <%= link_to "一覧に戻る", rooms_path %>
+    <div class="back-link">
+      <%= link_to "一覧に戻る", rooms_path %>
+    </div>
   </div>
 </div>
