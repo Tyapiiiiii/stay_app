@@ -1,48 +1,66 @@
-
 .header {
+  // ... (省略) ...
   display: flex;
-  justify-content: space-between; 
+  justify-content: space-between;
   align-items: center;
-  width: 100%;                   
-  padding: 15px 40px;             
-  background-color: #e3f2fd;      
-  color: #333;                   
-  box-sizing: border-box;        
+  padding: 15px 40px;
+  background-color: #e3f2fd;
+  color: #333;
+  width: 100%;
+  box-sizing: border-box;
 
   .logo a {
-    color: #333;                  
+    color: #333;
     font-size: 24px;
     text-decoration: none;
     font-weight: bold;
   }
 
   .user-nav {
-    position: relative; 
-    
+    position: relative;
+
     .dropdown {
       cursor: pointer;
       font-weight: bold;
+      padding: 10px 0; // ここにパディングをいれるとクリックしやすくなります
 
       .dropdown-menu {
         display: none;
         position: absolute;
-        top: 100%;
+        top: 100%; // ▼ここを調整
         right: 0;
         background-color: white;
         list-style: none;
-        padding: 10px 0;
+        padding: 5px 0;
         border: 1px solid #ddd;
         min-width: 160px;
         z-index: 1000;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1); // 影をつけて見やすく
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border-radius: 4px;
 
         li {
-          padding: 8px 16px;
-          a {
+          display: block; // ブロック要素にしてクリック範囲を広げる
+          
+          a, form {
+            display: block;
+            padding: 8px 16px;
             color: #333;
             text-decoration: none;
-            display: block;
+            cursor: pointer;
           }
+
+          // ログアウトボタン用のスタイル（ボタンに見えないようにリセット）
+          .logout-button {
+            background: none;
+            border: none;
+            padding: 0;
+            width: 100%;
+            text-align: left;
+            font-size: inherit;
+            font-family: inherit;
+            color: #333;
+          }
+
           &:hover {
             background-color: #f8f9fa;
           }
