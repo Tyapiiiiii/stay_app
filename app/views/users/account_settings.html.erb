@@ -1,14 +1,23 @@
-
 <h2>アカウント設定</h2>
+
+<div class="account-display">
+  <div class="info-group">
+    <p><strong>メールアドレス</strong></p>
+    <p><%= current_user.email %></p>
+  </div>
+
+  <div class="info-group">
+    <p><strong>パスワード</strong></p>
+    <p>********</p>
+  </div>
+
+  <%# 編集ボタンの代わりに、シンプルなリンクを配置 %>
+  <%= link_to "メールアドレス・パスワードを変更する", edit_user_registration_path, class: "edit-link" %>
+</div>
+
+<hr>
 
 <div class="settings-menu">
   <%= link_to "プロフィール設定", edit_profile_path, class: "menu-item" %>
   <%= link_to "アカウント設定", account_settings_path, class: "menu-item" %>
 </div>
-
-<div class="account-info">
-  <p><strong>メールアドレス:</strong> <%= current_user.email %></p>
-  <p><strong>パスワード:</strong> ********</p>
-</div>
-
-<%= link_to "編集する", edit_user_registration_path, class: "btn" %>

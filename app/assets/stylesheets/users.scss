@@ -1,0 +1,50 @@
+// アカウント情報の表示エリア
+.account-display {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  border: 1px solid #eee;
+
+  .info-group {
+    margin-bottom: 15px;
+    
+    strong {
+      display: block;
+      color: #666;
+      font-size: 0.9em;
+    }
+  }
+
+  .edit-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.9em;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// 共通メニュー
+.settings-menu {
+  display: flex;
+  gap: 20px;
+  justify-content: center; // リンクを中央寄せに
+
+  .menu-item {
+    padding: 10px 20px;
+    background-color: #eee;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+
+    &:hover {
+      background-color: #ddd;
+    }
+  }
+}
