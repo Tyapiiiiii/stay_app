@@ -1,5 +1,5 @@
 <h2>施設検索</h2>
-<%= form_with url: rooms_search_path, method: :get, local: true do |f| %>
+<%= form_with url: search_rooms_path, method: :get, local: true do |f| %>
   <div>
     <%= f.label :area, "エリア" %>
     <%= f.select :area, ["東京", "大阪", "京都", "札幌"], include_blank: "指定なし" %>
@@ -17,7 +17,9 @@
 <% @rooms.each do |room| %>
   <div>
     <h3><%= link_to room.name, room_path(room) %></h3>
-    <p><%= room.address %> / <%= room.price %>円</p>
+    <p>住所: <%= room.address %></p>
+    <p>紹介文: <%= room.introduction %></p> <%# これを追加 %>
+    <p>料金: <%= room.price %>円</p>
   </div>
 <% end %>
 
