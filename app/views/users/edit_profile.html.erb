@@ -1,0 +1,33 @@
+<h2>設定</h2>
+
+<div class="settings-menu">
+  <%= link_to "プロフィール設定", edit_profile_path, class: "menu-item" %>
+  <%= link_to "アカウント設定", edit_user_registration_path, class: "menu-item" %>
+</div>
+
+<hr>
+
+<h3>プロフィール編集</h3>
+
+<%# form_withを使って、更新処理（update_profile_path）へデータを送ります %>
+<%= form_with model: @user, url: update_profile_path, method: :patch, local: true do |f| %>
+  
+  <div class="field">
+    <%= f.label :avatar, "アイコン画像" %><br />
+    <%= f.file_field :avatar %>
+  </div>
+
+  <div class="field">
+    <%= f.label :name, "名前" %><br />
+    <%= f.text_field :name %>
+  </div>
+
+  <div class="field">
+    <%= f.label :introduction, "自己紹介" %><br />
+    <%= f.text_area :introduction, rows: 5 %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "更新する", class: "btn" %>
+  </div>
+<% end %>
