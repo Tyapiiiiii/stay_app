@@ -1,5 +1,4 @@
 .header {
-  // ... (省略) ...
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -22,12 +21,12 @@
     .dropdown {
       cursor: pointer;
       font-weight: bold;
-      padding: 10px 0; // ここにパディングをいれるとクリックしやすくなります
+      padding: 10px 0;
 
       .dropdown-menu {
-        display: none;
+        display: none; // 初期状態は非表示
         position: absolute;
-        top: 100%; // ▼ここを調整
+        top: 100%;
         right: 0;
         background-color: white;
         list-style: none;
@@ -38,18 +37,22 @@
         box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         border-radius: 4px;
 
+        // JSでこのクラスが付与されたら表示する
+        &.is-open {
+          display: block;
+        }
+
         li {
-          display: block; // ブロック要素にしてクリック範囲を広げる
+          display: block;
           
           a, form {
             display: block;
             padding: 8px 16px;
             color: #333;
             text-decoration: none;
-            cursor: pointer;
           }
 
-          // ログアウトボタン用のスタイル（ボタンに見えないようにリセット）
+          // ログアウトボタン用のリセットスタイル
           .logout-button {
             background: none;
             border: none;
@@ -59,17 +62,16 @@
             font-size: inherit;
             font-family: inherit;
             color: #333;
+            cursor: pointer;
           }
 
+          // マウスホバー時の背景色
           &:hover {
             background-color: #f8f9fa;
           }
         }
       }
-
-      &:hover .dropdown-menu {
-        display: block;
-      }
+      
     }
   }
 }
