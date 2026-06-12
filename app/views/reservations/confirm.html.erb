@@ -1,0 +1,17 @@
+<h2>予約内容の確認</h2>
+
+<p>施設名: <%= @room.name %></p>
+<p>チェックイン日: <%= @reservation.checkin_date %></p>
+<p>チェックアウト日: <%= @reservation.checkout_date %></p>
+<p>人数: <%= @reservation.number_of_people %>人</p>
+<p>合計金額: <%= number_to_currency(@reservation.total_price, unit: "円", format: "%n%u", precision: 0) %></p>
+
+<%= form_with model: [@room, @reservation], url: room_reservations_path(@room), local: true do |f| %>
+  <%# データを引き継ぐための隠しフィールド %>
+  <%= f.hidden_field :checkin_date %>
+  <%= f.hidden_field :checkout_date %>
+  <%= f.hidden_field :number_of_people %>
+
+  <%= f.submit "予約を確定する" %>
+  <%= link_to "修正する", new_room_reservation_path(@room) %>
+<% end %>

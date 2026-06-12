@@ -11,12 +11,26 @@ class ReservationsController < ApplicationController
     @reservation = @room.reservations.build
   end
 
+  def confirm
+    @reservation = @room.reservations.build(reservation_params)
+    @reservation.user = current_user
+    
+    # ここで合計金額を計算
+    days = (@reservation.checkout_date - @reservation.checkin_date).to_i
+    @reservation.total_price = days * @reservation.number_of_people * @room.price
+
+    # バリデーションチェック（エラーがあれば入力画面へ戻す）
+    if @reservation.invalid?
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+
   def create
     @reservation = @room.reservations.build(reservation_params)
     @reservation.user = current_user
     
-    # 金額の計算（宿泊日数 × 人数 × 1泊の料金）
-    # 日付の計算には .to_i を使います
+    # 念のためここでも再計算（セキュリティのため）
     days = (@reservation.checkout_date - @reservation.checkin_date).to_i
     @reservation.total_price = days * @reservation.number_of_people * @room.price
 

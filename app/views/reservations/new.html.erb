@@ -1,6 +1,6 @@
 <h2><%= @room.name %> の予約</h2>
 
-<%= form_with model: [@room, @reservation], local: true do |f| %>
+<%= form_with model: [@room, @reservation], url: confirm_room_reservations_path(@room), local: true do |f| %>
   
   <%# エラーメッセージ表示 %>
   <% if @reservation.errors.any? %>
