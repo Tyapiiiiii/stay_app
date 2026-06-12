@@ -8,44 +8,41 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 
   h2 {
-    text-align: center; // ここでしっかり中央寄せ
+    text-align: center;
     margin-bottom: 30px;
     color: #333;
   }
 }
 
-// フォーム本体の余白などをコントロール
+// フォーム専用の余白（入力項目が多いので少し広めに）
 .settings-body {
-  margin-bottom: 30px;
-
-  .field {
-    margin-bottom: 20px;
-  }
+  padding: 10px 0;
   
-  .form-control {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-sizing: border-box;
+  .field { margin-bottom: 25px; }
+}
+
+// 情報表示エリア専用の余白（項目間隔を整理）
+.account-display {
+  padding: 20px 0;
+  
+  .info-group {
+    margin-bottom: 25px; // 項目同士の隙間を確保
   }
 }
 
-// 下部メニューのバランス
+// 下部メニュー（共通）
 .settings-menu {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
   display: flex;
   justify-content: center;
-  gap: 20px;
-  border-top: 1px solid #eee;
-  padding-top: 20px;
-
+  gap: 30px;
+  
   .menu-item {
     color: #007bff;
     text-decoration: none;
     font-size: 0.9em;
-
-    &:hover {
-      text-decoration: underline;
-    }
+    &:hover { text-decoration: underline; }
   }
 }
