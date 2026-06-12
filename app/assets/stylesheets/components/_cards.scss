@@ -29,3 +29,29 @@
   
   p { margin: 0; }   
 }
+
+.cards-container {
+  display: grid;
+  // 300px以上の幅があるカードを、入るだけ並べる（自動でレスポンシブ）
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px; // カード同士の隙間
+  margin-top: 20px;
+}
+
+.room-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden; // 画像が角からはみ出さないように
+  display: flex;
+  flex-direction: column; // 中身は縦並びを維持
+}
+
+.card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover; // 画像が歪まないように
+}
+
+.card-body {
+  padding: 15px;
+}
