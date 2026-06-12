@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   devise_for :users
   root "rooms#index"
 
+  get 'users/account_settings', to: 'users#account_settings', as: 'account_settings'
   get 'users/edit_profile', to: 'users#edit_profile', as: 'edit_profile'
 
   resources :rooms do
