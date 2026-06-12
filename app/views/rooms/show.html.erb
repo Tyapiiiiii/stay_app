@@ -11,4 +11,14 @@
 <p><strong>住所:</strong> <%= @room.address %></p>
 <p><strong>作成日:</strong> <%= @room.created_at.strftime("%Y/%m/%d") %></p>
 
+<% if @room.user == current_user %>
+  <div style="margin-top: 20px;">
+    <%= link_to "編集する", edit_room_path(@room) %>
+    
+    <%# 削除リンク（確認モーダル機能付き） %>
+    <%= link_to "削除する", room_path(@room), 
+        data: { turbo_method: :delete, turbo_confirm: "施設を削除しますか？" } %>
+  </div>
+<% end %>
+
 <%= link_to "一覧に戻る", rooms_path %>

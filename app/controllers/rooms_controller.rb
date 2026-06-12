@@ -32,6 +32,25 @@ class RoomsController < ApplicationController
    @room = Room.find(params[:id])
   end
 
+  def edit
+    @room = current_user.rooms.find(params[:id])
+  end
+
+  def update
+    @room = current_user.rooms.find(params[:id])
+    if @room.update(room_params)
+      redirect_to room_path(@room), notice: "施設情報を更新しました"
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @room = current_user.rooms.find(params[:id])
+    @room.destroy
+    redirect_to rooms_path, notice: "施設を削除しました"
+  end
+
   private
 
   def room_params

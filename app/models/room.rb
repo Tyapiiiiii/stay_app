@@ -1,6 +1,7 @@
 class Room < ApplicationRecord
   belongs_to :user
-  has_one_attached :image # 施設画像用
+  has_one_attached :image 
+  has_many :reservations, dependent: :destroy
 
   # バリデーション
   validates :name, presence: true
