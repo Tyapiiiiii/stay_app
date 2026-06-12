@@ -14,14 +14,14 @@
  *= require_self
  */
 
-// 1. まず「変数」を最初に読み込む（絶対一番上！）
-@import 'components/variables';
+// 1. 変数を読み込む
+@import "components/variables";
 
-// 2. 次に「共通レイアウト」
-@import 'components/base';
+// 2. 共通レイアウトを読み込む
+@import "components/base";
 
-// 3. その他のパーツ（ボタン、フォームなど）
-@import 'components/buttons';
-@import 'components/forms';
-@import 'components/alerts';
-@import 'components/layout';
+// 3. その他を読み込む
+@import "components/buttons";
+@import "components/forms";
+@import "components/alerts";
+@import "components/layout";
