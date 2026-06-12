@@ -1,36 +1,5 @@
 <h2>施設を登録する</h2>
 
-<%= form_with model: @room, local: true, html: { multipart: true } do |f| %>
-  
-  <div class="field">
-    <%= f.label :name, "施設名" %><br>
-    <%= f.text_field :name %>
-  </div>
-
-  <div class="field">
-    <%= f.label :introduction, "紹介文" %><br>
-    <%= f.text_area :introduction %>
-  </div>
-
-  <div class="field">
-    <%= f.label :price, "料金（1泊）" %><br>
-    <%= f.number_field :price %>
-  </div>
-
-  <div class="field">
-    <%= f.label :address, "住所" %><br>
-    <%= f.text_field :address %>
-  </div>
-
-  <div class="field">
-    <%= f.label :image, "施設画像" %><br>
-    <%= f.file_field :image %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "登録する" %>
-  </div>
-
-<% end %>
+<%= render 'form', room: @room %>
 
 <%= link_to "戻る", rooms_path %>
