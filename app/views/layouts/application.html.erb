@@ -18,6 +18,10 @@
   </head>
 
   <body>
+  <%= render 'layouts/header' %>
+  <div class="container">
+    <%= yield %>
+  </div>
    <header>
   <% if user_signed_in? %>
     <%= link_to "施設を登録する", new_room_path %>

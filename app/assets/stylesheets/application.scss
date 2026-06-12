@@ -13,3 +13,15 @@
  *= require_tree .
  *= require_self
  */
+
+// 1. まず変数（一番最初に読み込む必要がある）
+@import 'components/variables';
+
+// 2. 次に共通レイアウト
+@import 'components/base';
+
+// 3. 最後に個別のパーツ
+@import 'components/buttons';
+@import 'components/forms';
+@import 'components/alerts';
+@import 'components/layout'; // さっき追加したactionsなど

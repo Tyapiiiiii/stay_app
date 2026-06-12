@@ -1,0 +1,10 @@
+.header {
+  width: 100%;
+  padding: 15px 5%;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between; // ロゴとナビを左右に配置
+  align-items: center;
+  box-sizing: border-box;
+}

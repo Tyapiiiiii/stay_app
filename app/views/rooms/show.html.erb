@@ -12,22 +12,22 @@
 <p><strong>作成日:</strong> <%= @room.created_at.strftime("%Y/%m/%d") %></p>
 
 <% if user_signed_in? %>
-  <div style="margin-top: 20px;">
-    <%= link_to "この施設を予約する", new_room_reservation_path(@room) %>
+  <div class="actions">
+    <%= link_to "この施設を予約する", new_room_reservation_path(@room), class: "btn btn-primary" %>
   </div>
 <% end %>
 
 <%# オーナー用の編集・削除メニュー %>
 <% if @room.user == current_user %>
-  <div style="margin-top: 20px;">
-    <%= link_to "編集する", edit_room_path(@room) %>
+  <div class="actions">
+    <%= link_to "編集する", edit_room_path(@room), class: "btn btn-primary" %>
     
     <%# 削除リンク（確認モーダル機能付き） %>
     <%= link_to "削除する", room_path(@room), 
-        data: { turbo_method: :delete, turbo_confirm: "施設を削除しますか？" } %>
+        data: { turbo_method: :delete, turbo_confirm: "施設を削除しますか？" }, class: "btn btn-primary" %>
   </div>
 <% end %>
 
-<div style="margin-top: 20px;">
-  <%= link_to "一覧に戻る", rooms_path %>
+<div class="actions">
+  <%= link_to "一覧に戻る", rooms_path, class: "btn btn-primary" %>
 </div>

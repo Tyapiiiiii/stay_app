@@ -1,0 +1,16 @@
+.btn {
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  border: none;
+  font-size: 16px;
+
+  // 青いボタン
+  &-primary {
+    background-color: $btn-blue;
+    color: $btn-text;
+    &:hover { background-color: darken($btn-blue, 10%); }
+  }
+}
