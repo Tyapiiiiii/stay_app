@@ -31,8 +31,9 @@
       <%= link_to "削除する", room_path(@room), 
           data: { turbo_method: :delete, turbo_confirm: "施設を削除しますか？" }, class: "btn btn-secondary" %>
     <% end %>
-    <div class="back-link">
-      <%= link_to "一覧に戻る", rooms_path %>
-    </div>
+  </div>
+
+  <div class="back-link-wrapper">
+    <%= link_to "一覧に戻る", rooms_path %>
   </div>
 </div>

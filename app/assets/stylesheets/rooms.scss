@@ -29,20 +29,17 @@
   }
 }
 
+
 .other-actions {
+  display: flex;
+  flex-direction: row; 
+  justify-content: center; 
+  gap: 15px; 
+  margin-top: 20px;
+}
+
+/* 一覧に戻るリンクの設定 */
+.back-link-wrapper {
   text-align: center;
   margin-top: 20px;
-  
-  // ボタンを横並びにする設定
-  display: flex;
-  flex-direction: row; // 縦から横へ変更
-  justify-content: center; // 中央寄せ
-  gap: 15px; // ボタン間の余白
-  align-items: center;
-
-  .back-link {
-    margin-top: 20px; // 下へ押し出す
-    display: block;
-    width: 100%;
-  }
 }
