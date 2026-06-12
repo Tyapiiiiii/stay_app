@@ -4,7 +4,7 @@
   <% @reservations.each do |reservation| %>
     <%# 施設が存在する場合のみ表示（念のための安全策） %>
     <% if reservation.room.present? %>
-      <div class="reservation-card">
+      <div class="reservation-list-card">
         
         <%# 左側：画像 %>
         <div class="card-image">
