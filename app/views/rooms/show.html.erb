@@ -3,11 +3,13 @@
 <% if @room.image.attached? %>
   <%= image_tag @room.image, size: "300x200" %>
 <% else %>
+  <%# ※必要に応じてデフォルト画像のファイル名を指定してください %>
   <%= image_tag 'default_room.png', size: "300x200" %>
 <% end %>
 
 <p><strong>紹介文:</strong> <%= @room.introduction %></p>
-<p><strong>料金（1泊）:</strong> <%= number_to_currency(room.price, unit: "円", format: "%n%u") %>
+<%# @room.price に修正し、precision: 0 を追加、閉じタグ </p> も追加しました %>
+<p><strong>料金（1泊）:</strong> <%= number_to_currency(@room.price, unit: "円", format: "%n%u", precision: 0) %></p>
 <p><strong>住所:</strong> <%= @room.address %></p>
 <p><strong>作成日:</strong> <%= @room.created_at.strftime("%Y/%m/%d") %></p>
 
