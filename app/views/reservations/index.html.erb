@@ -21,8 +21,7 @@
       <p>予約確定日時: <%= reservation.created_at.strftime("%Y/%m/%d %H:%M") %></p>
       
       <%= link_to "予約を編集", edit_reservation_path(reservation) %>
-      <%= link_to "予約をキャンセル", reservation_path(reservation), 
-          data: { turbo_method: :delete, turbo_confirm: "予約を削除しますか？" } %>
+      <%= link_to "予約をキャンセル", confirm_destroy_reservation_path(reservation) %>
     </div>
   <% end %>
 <% else %>
