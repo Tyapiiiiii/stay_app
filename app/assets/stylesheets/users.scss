@@ -1,4 +1,3 @@
-// 1. 全体枠
 .settings-container {
   max-width: 600px;
   margin: 40px auto;
@@ -9,53 +8,44 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 
   h2 {
-    text-align: center;
+    text-align: center; // ここでしっかり中央寄せ
     margin-bottom: 30px;
     color: #333;
   }
-  
-  h3 {
-    text-align: center;
+}
+
+// フォーム本体の余白などをコントロール
+.settings-body {
+  margin-bottom: 30px;
+
+  .field {
     margin-bottom: 20px;
   }
-}
-
-// 2. 表示用エリア
-.account-display {
-  background-color: #f8f9fa;
-  padding: 20px;
-  border-radius: 8px;
-  margin-bottom: 25px;
-  .info-group {
-    margin-bottom: 15px;
-    strong { display: block; color: #666; font-size: 0.85em; }
+  
+  .form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
   }
 }
 
-// 3. フォーム共通
-.field {
-  margin-bottom: 20px;
-  label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.9em; }
-}
-
-.form-control {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  box-sizing: border-box;
-}
-
-// 4. メニュー
+// 下部メニューのバランス
 .settings-menu {
   display: flex;
   justify-content: center;
-  gap: 30px;
-  margin-top: 20px;
+  gap: 20px;
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+
   .menu-item {
-    color: #555;
+    color: #007bff;
     text-decoration: none;
-    border-bottom: 1px solid #555;
-    &:hover { color: #000; border-bottom: 1px solid #000; }
+    font-size: 0.9em;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }

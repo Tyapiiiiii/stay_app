@@ -1,6 +1,7 @@
 <div class="settings-container">
   <h2>プロフィール設定</h2>
 
+  <div class="settings-body">
   <%= form_with model: @user, url: update_profile_path, method: :patch, local: true do |f| %>
     
     <div class="field">
@@ -22,6 +23,7 @@
       <%= f.submit "更新する" %>
     </div>
   <% end %>
+  </div>
 
   <%# メニューを一番下に配置（アカウント編集と同じ構造） %>
   <div class="settings-menu">
