@@ -14,7 +14,7 @@
           <li><%= link_to "施設の新規登録", new_room_path %></li>
           <li><%= link_to "予約済み一覧", reservations_path %></li>
           <li><%= link_to "登録済み一覧", rooms_path %></li>
-          <li><%= link_to "アカウント設定", account_settings_path %></li>
+          <li><%= link_to "アカウント設定", user_path(current_user) %></li>
           <li><%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "logout-button" %></li>
         </ul>
       </div>

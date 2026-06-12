@@ -20,10 +20,6 @@ class UsersController < ApplicationController
     end
   end
 
-  def account_settings
-    @user = current_user
-  end
-
   private
 
   def user_params
