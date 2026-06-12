@@ -1,6 +1,6 @@
 <h2><%= @room.name %> の予約</h2>
 
-<%= form_with model: [@room, @reservation], url: confirm_room_reservations_path(@room), local: true do |f| %>
+<%= form_with model: [@room, @reservation], url: confirm_room_reservations_path(@room), data: { turbo: false }, local: true do |f| %>
   
   <%# エラーメッセージ表示 %>
   <% if @reservation.errors.any? %>
@@ -28,7 +28,7 @@
     <%= f.number_field :number_of_people %>
   </div>
 
-  <%= f.submit "予約を確定する" %>
+  <%= f.submit "確認画面へ進む" %>
 <% end %>
 
 <%= link_to "施設詳細に戻る", room_path(@room) %>

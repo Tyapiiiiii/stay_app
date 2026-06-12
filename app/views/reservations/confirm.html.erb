@@ -6,7 +6,7 @@
 <p>人数: <%= @reservation.number_of_people %>人</p>
 <p>合計金額: <%= number_to_currency(@reservation.total_price, unit: "円", format: "%n%u", precision: 0) %></p>
 
-<%= form_with model: [@room, @reservation], url: room_reservations_path(@room), local: true do |f| %>
+<%= form_with model: [@room, @reservation], url: room_reservations_path(@room), data: { turbo: false }, local: true do |f| %>
   <%# データを引き継ぐための隠しフィールド %>
   <%= f.hidden_field :checkin_date %>
   <%= f.hidden_field :checkout_date %>
