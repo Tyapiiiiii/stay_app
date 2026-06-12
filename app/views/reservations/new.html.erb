@@ -28,7 +28,8 @@
     <%= f.number_field :number_of_people, class: "form-control" %>
   </div>
 
-  <%= f.submit "確認画面へ進む", class: "btn btn-primary" %>
+  <div class="reservation-actions">
+    <%= f.submit "確認画面へ進む", class: "btn btn-primary" %>
+    <%= link_to "施設詳細に戻る", room_path(@room), class: "btn btn-secondary" %>
+  </div>
 <% end %>
-
-<%= link_to "施設詳細に戻る", room_path(@room), class: "btn btn-primary" %>

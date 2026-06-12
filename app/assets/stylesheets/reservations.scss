@@ -1,0 +1,26 @@
+.reservation-actions {
+  display: flex;
+  gap: 15px;      // ボタン間の隙間
+  margin-top: 20px;
+  align-items: center;
+
+  // ボタンの見た目を整える
+  .btn {
+    padding: 10px 20px;
+    text-decoration: none; // aタグ用
+    display: inline-block;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+}
+
+// フォーム全体の余白調整（もしあれば）
+.form-group {
+  margin-bottom: 15px;
+  .form-control {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+  }
+}
