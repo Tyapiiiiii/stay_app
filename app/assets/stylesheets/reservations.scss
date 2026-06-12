@@ -9,17 +9,21 @@
   margin: 20px 0;
   max-width: 600px;
 
+  // 情報を縦並びにする（デフォルトのblock表示にする）
   .confirm-item {
+    display: block;      // 横並び（flex）を解除
     padding: 12px 0;
     border-bottom: 1px solid #eee;
     font-size: 16px;
     
+    // 最後の要素（合計金額）のスタイル
     &:last-child {
       border-bottom: none;
       font-size: 18px;
       color: #ff6b6b;
       font-weight: bold;
       margin-top: 10px;
+      padding-bottom: 0;
     }
   }
 }
@@ -30,6 +34,7 @@
   gap: 15px;
   margin-top: 20px;
   align-items: center;
+  max-width: 600px; // カードの幅と揃える
 
   .btn {
     padding: 10px 20px;
@@ -38,7 +43,7 @@
     text-align: center;
     cursor: pointer;
     border-radius: 4px;
-    flex: 1; // ボタンの幅を揃える
+    flex: 1; // ボタンの幅を均等に揃える
   }
 }
 
@@ -50,6 +55,6 @@
     width: 100%;
     padding: 10px;
     margin-top: 5px;
-    box-sizing: border-box; // 幅が突き抜けないようにする
+    box-sizing: border-box; 
   }
 }
