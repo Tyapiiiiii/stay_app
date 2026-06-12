@@ -90,3 +90,24 @@
     }
   }
 }
+
+/* ボタンの中央寄せを強制するスタイル */
+.actions {
+  text-align: center; // ここが親の中央寄せ設定
+  margin-top: 25px;
+}
+
+.btn-login {
+  padding: 12px 60px; // ボタンを少し大きくして見栄えを良くしました
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-block; // これにより text-align: center が効くようになります
+
+  &:hover {
+    background-color: #0056b3;
+  }
+}
