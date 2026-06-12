@@ -6,17 +6,17 @@ Rails.application.routes.draw do
     collection do
       get :search
     end
-    # 予約機能のネスト（入力→確認の流れ）
+    # 予約作成はここでOK
     resources :reservations, only: [:new, :create] do
       collection do
         post :confirm
       end
-      member do
-       get :confirm_destroy 
-     end
     end
   end
-
-  # 予約一覧・編集・削除など
-  resources :reservations, only: [:index, :edit, :update, :destroy]
+  
+  resources :reservations, only: [:index, :edit, :update, :destroy] do
+    member do
+      get :confirm_destroy
+    end
+  end
 end
