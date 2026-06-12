@@ -1,0 +1,9 @@
+# app/controllers/users_controller.rb
+class UsersController < ApplicationController
+  # ログインしている人だけアクセスできるようにする
+  before_action :authenticate_user!
+
+  def edit_profile
+    @user = current_user
+  end
+end
