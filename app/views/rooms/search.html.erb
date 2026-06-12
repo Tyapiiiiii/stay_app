@@ -15,11 +15,19 @@
 
 <h2>検索結果（<%= @rooms.count %>件）</h2>
 <% @rooms.each do |room| %>
-  <div>
+  <div style="border-bottom: 1px solid #ccc; margin-bottom: 20px; padding-bottom: 10px;">
+    <%# 画像の表示 %>
+    <% if room.image.attached? %>
+      <%= image_tag room.image, size: "150x100" %>
+    <% else %>
+      <%# 画像が登録されていない場合のデフォルト画像 %>
+      <%= image_tag 'default_room.png', size: "150x100" %>
+    <% end %>
+
     <h3><%= link_to room.name, room_path(room) %></h3>
     <p>住所: <%= room.address %></p>
-    <p>紹介文: <%= room.introduction %></p> <%# これを追加 %>
-    <p>料金: <%= room.price %>円</p>
+    <p>紹介文: <%= room.introduction %></p>
+    <p>料金: <%= room.price %>円（1日あたり）</p>
   </div>
 <% end %>
 

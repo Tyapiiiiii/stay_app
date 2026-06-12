@@ -3,12 +3,12 @@
 <% if @room.image.attached? %>
   <%= image_tag @room.image, size: "300x200" %>
 <% else %>
-  <%# 登録がない場合はデフォルトを表示 %>
   <%= image_tag 'default_room.png', size: "300x200" %>
 <% end %>
 
 <p><strong>紹介文:</strong> <%= @room.introduction %></p>
 <p><strong>料金（1泊）:</strong> <%= @room.price %>円</p>
 <p><strong>住所:</strong> <%= @room.address %></p>
+<p><strong>作成日:</strong> <%= @room.created_at.strftime("%Y/%m/%d") %></p>
 
 <%= link_to "一覧に戻る", rooms_path %>

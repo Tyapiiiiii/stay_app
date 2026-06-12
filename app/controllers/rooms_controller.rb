@@ -8,7 +8,7 @@ class RoomsController < ApplicationController
   def search
     @rooms = Room.all
     # エリア検索
-    @rooms = @rooms.where(address: params[:area]) if params[:area].present?
+    @rooms = @rooms.where("address LIKE ?", "%#{params[:area]}%") if params[:area].present?
     # キーワード検索
     if params[:keyword].present?
       @rooms = @rooms.where("name LIKE ? OR introduction LIKE ?", "%#{params[:keyword]}%", "%#{params[:keyword]}%")
