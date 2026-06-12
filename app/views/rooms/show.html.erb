@@ -7,7 +7,7 @@
 <% end %>
 
 <p><strong>紹介文:</strong> <%= @room.introduction %></p>
-<p><strong>料金（1泊）:</strong> <%= @room.price %>円</p>
+<p><strong>料金（1泊）:</strong> <%= number_to_currency(room.price, unit: "円", format: "%n%u") %>
 <p><strong>住所:</strong> <%= @room.address %></p>
 <p><strong>作成日:</strong> <%= @room.created_at.strftime("%Y/%m/%d") %></p>
 
