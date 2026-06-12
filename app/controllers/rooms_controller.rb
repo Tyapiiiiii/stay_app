@@ -2,7 +2,17 @@ class RoomsController < ApplicationController
   before_action :authenticate_user!, only: [:new, :create]
 
   def index
+    @rooms = current_user.rooms
+  end
+
+  def search
     @rooms = Room.all
+    # エリア検索
+    @rooms = @rooms.where(address: params[:area]) if params[:area].present?
+    # キーワード検索
+    if params[:keyword].present?
+      @rooms = @rooms.where("name LIKE ? OR introduction LIKE ?", "%#{params[:keyword]}%", "%#{params[:keyword]}%")
+    end
   end
 
   def new
