@@ -1,0 +1,12 @@
+<h2>施設一覧</h2>
+
+<% @rooms.each do |room| %>
+  <div>
+    <h3><%= link_to room.name, room_path(room) %></h3>
+    <p>住所: <%= room.address %></p>
+    <p>料金: <%= room.price %>円</p>
+  </div>
+  <hr>
+<% end %>
+
+<%= link_to "新規登録ページへ", new_room_path %>
