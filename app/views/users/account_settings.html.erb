@@ -13,13 +13,9 @@
     </div>
   </div>
 
-  <%# 編集ページへの導線 %>
-  <div class="action-buttons">
-    <%= link_to "アカウント編集", edit_user_registration_path, class: "edit-button" %>
-  </div>
-
-  <%# 共通メニュー（hrを削除し、少し余白を調整） %>
+  <%# リンクをここにまとめました %>
   <div class="settings-menu">
+    <%= link_to "アカウント編集", edit_user_registration_path, class: "menu-item" %>
     <%= link_to "プロフィール編集", edit_profile_path, class: "menu-item" %>
   </div>
 </div>
