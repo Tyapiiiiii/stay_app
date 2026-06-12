@@ -1,10 +1,50 @@
 .header {
-  width: 100%;
-  padding: 15px 5%;
-  background: white;
-  border-bottom: 1px solid #ddd;
   display: flex;
-  justify-content: space-between; // ロゴとナビを左右に配置
+  justify-content: space-between; // ロゴを左、メニューを右に配置
   align-items: center;
-  box-sizing: border-box;
+  padding: 10px 20px;
+  background-color: #2c3e50; // お好みの色に変えてください
+  color: white;
+
+  .logo a {
+    color: white;
+    font-size: 24px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .user-nav {
+    position: relative; // ドロップダウンの基準点
+
+    .dropdown {
+      cursor: pointer;
+
+      .dropdown-menu {
+        display: none; // 最初は隠しておく
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background-color: white;
+        color: #333;
+        list-style: none;
+        padding: 10px;
+        border: 1px solid #ddd;
+        min-width: 150px;
+        z-index: 1000;
+
+        li {
+          padding: 5px 0;
+          a {
+            color: #333;
+            text-decoration: none;
+            display: block;
+          }
+        }
+      }
+
+      &:hover .dropdown-menu {
+        display: block; // マウスを乗せると表示
+      }
+    }
+  }
 }
