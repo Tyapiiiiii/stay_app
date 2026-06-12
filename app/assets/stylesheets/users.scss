@@ -54,3 +54,43 @@ h2 {
     }
   }
 }
+
+// フォームの入力欄を見やすくする追加スタイル
+.field {
+  margin-bottom: 20px;
+
+  label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+  }
+
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; // パディングを含めて幅を計算
+  }
+}
+
+.actions {
+  text-align: center;
+  margin-top: 30px;
+
+  input[type="submit"] {
+    padding: 10px 30px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #0056b3;
+    }
+  }
+}

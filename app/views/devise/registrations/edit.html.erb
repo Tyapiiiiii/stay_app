@@ -1,33 +1,37 @@
-<h2>アカウント設定</h2>
-<div class="settings-menu">
-  <%= link_to "プロフィール設定", edit_profile_path, class: "menu-item" %>
-  <%= link_to "アカウント設定", edit_user_registration_path, class: "menu-item" %>
+<div class="settings-container">
+  <h2>アカウント編集</h2>
+
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <div class="field">
+      <%= f.label :email %><br />
+      <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :password %> <i>(変更しない場合は空欄)</i><br />
+      <%= f.password_field :password, autocomplete: "new-password" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :password_confirmation %><br />
+      <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :current_password %> <i>(変更を保存するには現在のパスワードが必要です)</i><br />
+      <%= f.password_field :current_password, autocomplete: "current-password" %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "更新する" %>
+    </div>
+  <% end %>
+
+  <%# リンクメニューを一番下に配置 %>
+  <div class="settings-menu">
+    <%= link_to "プロフィール設定", edit_profile_path, class: "menu-item" %>
+    <%= link_to "アカウント設定", edit_user_registration_path, class: "menu-item" %>
+  </div>
 </div>
-
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :password %> <i>(変更しない場合は空欄)</i><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :current_password %> <i>(変更を保存するには現在のパスワードが必要です)</i><br />
-    <%= f.password_field :current_password, autocomplete: "current-password" %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "更新する" %>
-  </div>
-<% end %>
