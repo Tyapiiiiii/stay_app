@@ -1,61 +1,57 @@
-/* 設定画面の共通コンテナ */
+/* --- ユーザーページ用スタイル --- */
+
 .settings-container {
   max-width: 600px;
   margin: 40px auto;
-  padding: 40px;
-  background-color: #fff;
+  padding: 30px;
   border: 1px solid #e0e0e0;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 
   h2 {
     text-align: center;
-    margin-bottom: 30px;
-    color: #333;
+    margin-bottom: 20px;
   }
-}
 
-/* フォーム・編集画面用のスタイル */
-.settings-body {
-  margin-top: 20px;
-  
   .field {
     margin-bottom: 20px;
     
     label {
-      display: block;
-      margin-bottom: 5px; 
       font-weight: bold;
-      font-size: 0.9em;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 10px;
-      box-sizing: border-box;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-    }
-  }
-}
-
-/* 表示画面用のスタイル */
-.account-display {
-  margin-top: 20px;
-  
-  .info-group {
-    margin-bottom: 30px;
-    
-    strong {
       display: block;
-      color: #777;
-      font-size: 0.85em;
-      margin-bottom: 8px;
+      margin-bottom: 5px;
+    }
+  }
+
+  /* ★重要：ここを修正！ */
+  .actions {
+    margin-top: 25px;
+    display: flex;         /* components/buttons.scssの影響を上書き */
+    justify-content: center; /* これでボタンが中央に来ます */
+    gap: 10px;
+  }
+
+  /* 下部メニュー */
+  .settings-menu {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    text-align: center; /* メニューのリンクも中央寄せ */
+    
+    .menu-item {
+      margin: 0 10px;
+      text-decoration: none;
+      color: #007bff;
+      
+      &:hover {
+        text-decoration: underline;
+      }
     }
   }
 }
 
-/* ボタンの共通スタイル（中央寄せ用） */
+/* ログイン・登録画面用ボタンデザイン */
 .btn-login {
   padding: 10px 40px;
   background-color: #007bff;
@@ -65,47 +61,6 @@
   font-weight: bold;
   cursor: pointer;
   display: inline-block;
-
-  &:hover {
-    background-color: #0056b3;
-  }
-}
-
-/* 下部メニューの共通スタイル */
-.settings-menu {
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid #eee;
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  
-  .menu-item {
-    color: #007bff;
-    text-decoration: none;
-    font-size: 0.9em;
-    
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-}
-
-/* ボタンの中央寄せを強制するスタイル */
-.actions {
-  text-align: center; // ここが親の中央寄せ設定
-  margin-top: 25px;
-}
-
-.btn-login {
-  padding: 12px 60px; // ボタンを少し大きくして見栄えを良くしました
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  font-weight: bold;
-  cursor: pointer;
-  display: inline-block; // これにより text-align: center が効くようになります
 
   &:hover {
     background-color: #0056b3;
